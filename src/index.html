@@ -375,35 +375,6 @@ section { padding: clamp(44px, 7vh, 84px) 0; }
 footer { padding: 30px 0 calc(34px + env(safe-area-inset-bottom)); text-align: center; color: var(--text-2); font-size: 13px; }
 #ver { user-select: none; -webkit-user-select: none; cursor: default; }
 
-/* ---------- private section ---------- */
-#privado { display: none; }
-#privado.open { display: block; }
-.private-box {
-  border: 2px dashed var(--accent); border-radius: 18px; padding: 24px;
-  background: var(--card); box-shadow: var(--card-shadow);
-}
-.private-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
-.private-tag {
-  font-family: var(--display); font-weight: 700; font-size: 13px;
-  letter-spacing: .2em; text-transform: uppercase; color: #fff;
-  background: var(--accent); padding: 4px 12px; border-radius: 999px;
-}
-.private-box h3 { font-family: var(--display); font-weight: 700; font-size: 21px; text-transform: uppercase; margin: 20px 0 8px; }
-.private-box h3:first-of-type { margin-top: 12px; }
-.tbl-scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
-th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--card-border); white-space: nowrap; }
-th:first-child, td:first-child { text-align: left; }
-thead th {
-  font-family: var(--display); font-weight: 600; font-size: 12px;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--text-2);
-}
-tr.hl td { background: var(--accent-soft); font-weight: 700; }
-td .u { font-size: 11px; color: var(--text-2); font-weight: 400; }
-.private-box ul { list-style: none; display: grid; gap: 8px; font-size: 14px; }
-.private-box li { position: relative; padding-left: 16px; }
-.private-box li::before { content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
-.private-box .muted { color: var(--text-2); }
 
 @media (max-width: 640px) {
   .phone { transform: scale(.92); transform-origin: top center; margin-bottom: -40px; }
@@ -689,57 +660,6 @@ td .u { font-size: 11px; color: var(--text-2); font-weight: 400; }
   </div>
 </section>
 
-<!-- ============ PRIVADO ============ -->
-<section id="privado">
-  <div class="wrap">
-    <div class="private-box">
-      <div class="private-head">
-        <span class="private-tag">Solo para ti · Notas privadas</span>
-        <button class="iconbtn" id="privClose" aria-label="Cerrar">✕</button>
-      </div>
-
-      <h3>Ingreso mensual según volumen de pacientes</h3>
-      <div class="tbl-scroll">
-        <table>
-          <thead>
-            <tr><th>Modelo</th><th>25 pac.</th><th>50 pac.</th><th>100 pac.</th><th>200 pac.</th></tr>
-          </thead>
-          <tbody>
-            <tr class="hl"><td>Base + pacientes ($150k + $5k &gt; 10)</td><td>$225.000</td><td>$350.000</td><td>$600.000</td><td>$1.100.000</td></tr>
-            <tr><td>Por paciente puro ($8k c/u)</td><td>$200.000</td><td>$400.000</td><td>$800.000</td><td>$1.600.000</td></tr>
-            <tr><td>Venta única <span class="u">($5M ÷ 24m + $50k soporte)</span></td><td>$258.000</td><td>$258.000</td><td>$258.000</td><td>$258.000</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="muted" style="font-size:13px;margin-top:8px">Bajo ~33 pacientes, "por paciente puro" queda más barato que el híbrido (ej. 25 pac.: $200.000 puro vs $225.000 híbrido) — es solo una referencia interna, nunca se la muestres a él. La venta única paga más a corto plazo, pero el híbrido es el único que escala contigo.</p>
-      <p class="muted" style="font-size:13px;margin-top:6px"><b>Si insiste en algo fijo:</b> no está en la página, pero ten listo un fallback — $250.000/mes con tope de 30 pacientes, y sobre ese tope migra obligatoriamente al híbrido. Nunca ofrezcas fijo ilimitado: te limita el ingreso justo cuando más pacientes tiene.</p>
-
-      <h3>Costos de operación / mes</h3>
-      <ul>
-        <li>Firebase (Auth + Firestore + Hosting, plan Blaze): <b>≈ $0 USD hasta ~200 usuarios</b> con este perfil de uso (pocas lecturas diarias por paciente). Empezaría a costar unos pocos USD/mes por encima de eso.</li>
-        <li>Dominio propio: ≈ $65.000 COP/año (≈ $5.500/mes).</li>
-        <li>Tu tiempo tras el piloto: estimado 2–4 h/mes de mantenimiento y soporte.</li>
-        <li class="muted">Margen sobre la cuota: <b>&gt;95%</b>. El costo real es tu tiempo de desarrollo inicial.</li>
-      </ul>
-
-      <h3>Punto de equilibrio</h3>
-      <ul>
-        <li>Solo la base de $150.000/mes son <b>$3.600.000 en 24 meses</b> — estima tus horas de desarrollo restantes y verifica que ese horizonte te lo pague.</li>
-        <li>Con 100 pacientes ($600.000/mes) recuperas rápido cualquier inversión razonable de tiempo.</li>
-      </ul>
-
-      <h3>Guion de negociación</h3>
-      <ul>
-        <li><b>Ancla:</b> abre con $250.000/mes de base — "el valor de una sola cita".</li>
-        <li><b>Objetivo:</b> $150.000/mes + $5.000 por paciente adicional (lo que muestra la propuesta).</li>
-        <li><b>Mínimo aceptable:</b> $100.000/mes + $4.000 por paciente. Debajo de eso, mejor proponer % de ingresos.</li>
-        <li><b>Nunca</b> aceptes venta única sin contrato de mantenimiento mensual — te desconecta del crecimiento.</li>
-        <li><b>Cierre:</b> si la app retiene a UN solo paciente que iba a abandonar, ya pagó el mes ($250.000 &gt; cuota).</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <footer>
   Propuesta preparada por Juan · Julio 2026 · <span id="ver">v1.0</span>
 </footer>
@@ -752,26 +672,6 @@ td .u { font-size: 11px; color: var(--text-2); font-weight: 400; }
     const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = t;
     try { localStorage.setItem('propuesta-theme', t); } catch {}
-  });
-
-  // sección privada: 5 taps rápidos en "v1.0" o hash #privado
-  const priv = document.getElementById('privado');
-  function openPriv() {
-    priv.classList.add('open');
-    priv.scrollIntoView({ behavior: 'smooth' });
-  }
-  let taps = 0, timer = null;
-  document.getElementById('ver').addEventListener('click', () => {
-    taps++;
-    clearTimeout(timer);
-    timer = setTimeout(() => { taps = 0; }, 3000);
-    if (taps >= 5) { taps = 0; openPriv(); }
-  });
-  if (location.hash === '#privado') openPriv();
-  window.addEventListener('hashchange', () => { if (location.hash === '#privado') openPriv(); });
-  document.getElementById('privClose').addEventListener('click', () => {
-    priv.classList.remove('open');
-    if (location.hash === '#privado') history.replaceState(null, '', ' ');
   });
 </script>
 </body>

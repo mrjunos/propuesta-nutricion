@@ -1,4 +1,4 @@
-name: Deploy encrypted site to Pages
+name: Deploy site to Pages
 
 on:
   push:
@@ -24,23 +24,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Encrypt site with staticrypt
-        env:
-          STATICRYPT_PASSWORD: ${{ secrets.SITE_PASSWORD }}
-        run: npx --yes staticrypt@latest src/index.html -d dist --short
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: src
 
       - name: Deploy to GitHub Pages
         id: deployment
