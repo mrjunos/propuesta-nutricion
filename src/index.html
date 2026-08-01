@@ -345,6 +345,27 @@ section { padding: clamp(44px, 7vh, 84px) 0; }
   font-family: var(--display); font-weight: 700; font-size: 12px;
   letter-spacing: .14em; text-transform: uppercase;
 }
+.cmp-wrap { margin-top: 26px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cmp {
+  width: 100%; min-width: 480px; border-collapse: collapse;
+  font-size: 14.5px; background: var(--card);
+  border: 1px solid var(--card-border); border-radius: 14px; overflow: hidden;
+}
+.cmp caption {
+  caption-side: top; text-align: left; padding: 0 0 12px;
+  font-family: var(--display); font-weight: 700; font-size: 17px;
+  text-transform: uppercase; letter-spacing: .03em;
+}
+.cmp th, .cmp td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--card-border); }
+.cmp thead th { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+.cmp thead th.hi { color: var(--accent); }
+.cmp tbody th { font-weight: 600; color: var(--text-2); }
+.cmp td.hi { background: var(--accent-soft); font-weight: 600; }
+.cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+.cmp tr.total th, .cmp tr.total td { font-family: var(--display); font-weight: 700; font-size: 16px; }
+.cmp .yes { color: var(--ok); font-weight: 700; }
+.cmp .no { color: var(--danger); font-weight: 700; }
+.cmp .u { display: block; font-size: 11.5px; font-weight: 400; color: var(--text-2); margin-top: 2px; }
 .calc {
   margin-top: 20px; padding: 18px 22px; border-radius: 14px;
   background: var(--accent-soft); border: 1px dashed var(--accent);
@@ -353,6 +374,18 @@ section { padding: clamp(44px, 7vh, 84px) 0; }
 .calc b { color: var(--accent-strong); }
 [data-theme="dark"] .calc b { color: var(--accent-strong); }
 .fineprint { margin-top: 14px; font-size: 13px; color: var(--text-2); }
+
+/* ---------- vigencia / retención ---------- */
+.timeline { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 30px; }
+.tl-item { display: flex; flex-direction: column; gap: 8px; }
+.tl-day {
+  align-self: flex-start; background: var(--chip-active); color: var(--chip-active-text);
+  font-family: var(--display); font-weight: 700; font-size: 13px;
+  letter-spacing: .12em; text-transform: uppercase; padding: 5px 13px; border-radius: 999px;
+}
+.tl-item.last .tl-day { background: var(--accent); color: #fff; }
+.tl-item h3 { font-family: var(--display); font-weight: 700; font-size: 21px; text-transform: uppercase; }
+.tl-item p { color: var(--text-2); font-size: 15px; }
 
 /* ---------- steps ---------- */
 .steps { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 30px; }
@@ -600,38 +633,125 @@ footer { padding: 30px 0 calc(34px + env(safe-area-inset-bottom)); text-align: c
 <!-- ============ MODELO COMERCIAL ============ -->
 <section>
   <div class="wrap">
+    <span class="kicker">Retención</span>
+    <h2>El plan tiene vigencia.<br>Y eso te devuelve al paciente.</h2>
+    <p class="lede">Un plan de alimentación no es eterno: a los tres meses el peso, los hábitos y los objetivos ya cambiaron. La app lo sabe y te trae al paciente de vuelta a control, sin que tengas que perseguirlo por WhatsApp.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-day">Día 1</span>
+        <h3>Publicas</h3>
+        <p>El paciente ve su plan y, desde el primer día, hasta cuándo está vigente.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-day">Día 75</span>
+        <h3>Aviso</h3>
+        <p>La app le recuerda que su plan está por vencer y que es momento de agendar su control.</p>
+      </div>
+      <div class="tl-item last">
+        <span class="tl-day">Día 90</span>
+        <h3>Renovación</h3>
+        <p>El plan pasa a modo vencido. Sigue viendo su historial, pero para un plan nuevo necesita su cita contigo.</p>
+      </div>
+    </div>
+
+    <div class="calc">
+      <b>Lo que esto significa:</b> si la app te devuelve <b>dos pacientes al mes</b> que se habrían perdido en silencio, son <b>$500.000</b> en citas — más del doble de lo que cuesta la plataforma. Y no depende de que tú te acuerdes de escribirles.
+    </div>
+    <p class="fineprint">La vigencia la defines tú, paciente por paciente: 30, 60, 90 días o sin vencimiento. El criterio clínico es tuyo — la app solo lo ejecuta.</p>
+  </div>
+</section>
+
+<!-- ============ MODELO COMERCIAL ============ -->
+<section>
+  <div class="wrap">
     <span class="kicker">Cómo lo hacemos sostenible</span>
     <h2>Un modelo simple,<br>que crece contigo</h2>
 
-    <div class="anchor-banner">Una cita vale $250.000.<br>La plataforma completa cuesta <b>menos que una cita al mes</b>.</div>
+    <div class="anchor-banner">Una cita vale $250.000.<br>La plataforma completa cuesta <b>lo mismo que una sola cita al mes</b>.</div>
 
     <div class="prices">
       <div class="card price">
         <h3>Venta única</h3>
-        <div class="amount">$5.000.000 <small>una vez</small></div>
-        <div class="extra">La app queda tuya, con <b>un año completo de soporte y mejoras incluido</b>.</div>
+        <div class="amount">$12.000.000 <small>una vez</small></div>
+        <div class="extra">Licencia de uso permanente de la plataforma, con <b>6 meses de soporte incluidos</b>.</div>
         <ul>
-          <li class="pro">Un solo pago, sin cuota mensual durante todo el primer año.</li>
-          <li class="pro">12 meses de soporte, ajustes y mejoras nuevas incluidas.</li>
-          <li class="pro">Cumplido el año, el soporte continúa como servicio opcional ($150.000/mes) — solo si lo quieres.</li>
+          <li class="pro">Un solo pago, sin cuota mensual durante los primeros 6 meses.</li>
+          <li class="pro">Entrega completa: la plataforma queda a tu nombre y bajo tu marca.</li>
+          <li class="pro">Vigencia de planes y avisos de control incluidos.</li>
+          <li class="con">Cumplidos los 6 meses, el soporte pasa a ser un servicio aparte ($200.000/mes).</li>
+          <li class="con">Las mejoras nuevas que se desarrollen después no están incluidas.</li>
+          <li class="con">Precio fijo: pagas lo mismo tengas 8 pacientes o 120.</li>
         </ul>
       </div>
       <div class="card price reco">
         <span class="badge-reco">Recomendado</span>
         <h3>Base + pacientes</h3>
-        <div class="amount">$150.000 <small>/ mes</small></div>
-        <div class="extra">Incluye hasta <b>10 pacientes activos</b>.<br>+ $5.000 por paciente adicional al mes.</div>
+        <div class="amount">$250.000 <small>/ mes</small></div>
+        <div class="extra">Incluye hasta <b>20 pacientes activos</b>.<br>+ $8.000 por paciente adicional al mes.<br>Implementación inicial: <b>$3.000.000</b> por única vez.</div>
         <ul>
           <li class="pro">Empiezas barato y solo pagas más cuando ganas más.</li>
-          <li class="pro">Incluye soporte, mejoras continuas y acompañamiento.</li>
+          <li class="pro">Vigencia de planes y avisos de control incluidos.</li>
+          <li class="pro">Soporte y mejoras continuas incluidas, siempre — no vencen.</li>
+          <li class="pro">No tenemos que adivinar hoy cuántos pacientes tendrás: el plan se ajusta solo.</li>
+          <li class="pro">Sale más barato que la venta única en cualquier horizonte razonable.</li>
         </ul>
       </div>
     </div>
 
-    <div class="calc">
-      <b>Ejemplo real:</b> con 40 pacientes activos pagarías <b>$300.000/mes</b>. Esos mismos 40 pacientes representan alrededor de <b>$10.000.000/mes</b> en citas — la plataforma sería apenas el <b>~3%</b>, y trabaja para retenerlos a todos.
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <caption>Las dos opciones a 24 meses, con 30 pacientes activos</caption>
+        <thead>
+          <tr>
+            <th scope="col">&nbsp;</th>
+            <th scope="col">Venta única</th>
+            <th scope="col" class="hi">Base + pacientes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Pago inicial</th>
+            <td>$12.000.000</td>
+            <td class="hi">$3.000.000</td>
+          </tr>
+          <tr>
+            <th scope="row">Mensual</th>
+            <td>$200.000 desde el mes 7</td>
+            <td class="hi">$330.000 <span class="u">($250.000 + 10 × $8.000)</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Soporte incluido</th>
+            <td>Solo 6 meses</td>
+            <td class="hi"><span class="yes">✓</span> Siempre</td>
+          </tr>
+          <tr>
+            <th scope="row">Mejoras nuevas</th>
+            <td><span class="no">✕</span> No</td>
+            <td class="hi"><span class="yes">✓</span> Sí</td>
+          </tr>
+          <tr>
+            <th scope="row">Se ajusta a tu volumen</th>
+            <td><span class="no">✕</span> No</td>
+            <td class="hi"><span class="yes">✓</span> Sí</td>
+          </tr>
+          <tr class="total">
+            <th scope="row">Total a 24 meses</th>
+            <td>$15.600.000</td>
+            <td class="hi">$10.920.000</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <p class="fineprint">Las cifras son un punto de partida — las aterrizamos juntos según tu volumen real.</p>
+
+    <div class="calc">
+      <b>Ejemplo real:</b> con 40 pacientes activos pagarías <b>$410.000/mes</b>. Esos mismos 40 pacientes representan alrededor de <b>$10.000.000/mes</b> en citas — la plataforma sería apenas el <b>~4%</b>, y trabaja para retenerlos a todos.
+    </div>
+    <p class="fineprint">
+      <b>Paciente activo</b> = paciente con un plan vigente durante el mes. Cuando un plan vence y el paciente no vuelve a control, deja de contar y deja de cobrarse. El panel lo lleva automáticamente y siempre lo puedes ver.<br>
+      El plan mensual incluye hasta <b>4 horas de soporte y ajustes al mes</b>; desarrollos nuevos que se salgan de eso se cotizan aparte.<br>
+      Las cifras son un punto de partida — las aterrizamos juntos según tu volumen real.
+    </p>
   </div>
 </section>
 
@@ -643,8 +763,8 @@ footer { padding: 30px 0 calc(34px + env(safe-area-inset-bottom)); text-align: c
     <div class="steps">
       <div class="step">
         <span class="num">1</span>
-        <h3>Piloto</h3>
-        <p>Tus pacientes actuales entran con su correo. La base de la app ya existe y funciona — no partimos de cero.</p>
+        <h3>Implementación</h3>
+        <p>La base de la app ya existe y funciona — no partimos de cero. Cargamos tu método y tus pacientes actuales entran con su correo.</p>
       </div>
       <div class="step">
         <span class="num">2</span>
